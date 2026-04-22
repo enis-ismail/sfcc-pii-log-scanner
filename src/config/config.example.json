@@ -1,0 +1,17 @@
+{
+  "description": "SFCC PII Log Scanner configuration. Copy to config.json and fill in your instance details.",
+  "timeWindowDays": 1,
+  "logCategories": ["customerror", "customwarn", "customdebug", "custominfo", "custom-", "service", "api", "jobs"],
+  "siblingRepoPath": "../my-sfcc-repo",
+  "redactInOutput": true,
+  "minOccurrencesToReport": 1,
+  "realms": [
+    {
+      "name": "EU05",
+      "hostname": "eu05-xxx.demandware.net",
+      "instanceType": "development",
+      "clientId": "your-client-id",
+      "clientSecret": "your-client-secret"
+    }
+  ]
+}

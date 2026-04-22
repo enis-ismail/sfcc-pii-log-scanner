@@ -1,0 +1,15 @@
+{
+  "description": "Log lines matching these patterns will be skipped during PII scanning.",
+  "patterns": [
+    {
+      "pattern": "HealthCheck",
+      "type": "exact",
+      "reason": "Health check endpoints — no customer data"
+    },
+    {
+      "pattern": "service-Attraqt*",
+      "type": "wildcard",
+      "reason": "Attraqt services — no customer data is logged there, no need to download and scan those logs"
+    }
+  ]
+}
