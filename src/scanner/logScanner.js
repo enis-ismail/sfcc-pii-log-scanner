@@ -103,6 +103,12 @@ export function extractScriptPath(line) {
  * @returns {string|null} Service name or null
  */
 export function extractServiceName(line) {
+    // SFCC service log COMM prefix: custom.service.ServiceName.COMM
+    const commMatch = line.match(/\bcustom\.service\.([^.\s]+)\.[A-Z]/);
+    if (commMatch) {
+        return commMatch[1];
+    }
+
     const serviceMatch = line.match(/(?:service|Service)\s*[=:]\s*(\S+)/i);
     if (serviceMatch) {
         return serviceMatch[1];
@@ -133,9 +139,14 @@ export function scanLogFile(filePath, realmLabel = null) {
     const excludeList = loadExcludeList();
     const redact = shouldRedactOutput();
     const matches = [];
+    let lastServiceName = null;
 
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
+
+        // Track service name from COMM/HEAD lines so JSON body lines can inherit it
+        const lineServiceName = extractServiceName(line);
+        if (lineServiceName) lastServiceName = lineServiceName;
 
         if (isExcluded(line, excludeList)) {
             continue;
@@ -156,7 +167,7 @@ export function scanLogFile(filePath, realmLabel = null) {
 
                 const fingerprint = generateFingerprint(line, matchedValue);
                 const scriptPath = extractScriptPath(line);
-                const serviceName = extractServiceName(line);
+                const serviceName = lineServiceName || lastServiceName;
 
                 matches.push({
                     type: pattern.type,

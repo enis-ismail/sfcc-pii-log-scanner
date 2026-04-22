@@ -143,7 +143,6 @@ export function generateReport({ realmName, fingerprintGroups, sourceMap, output
  * @returns {string} Path to the written prompt file
  */
 export function generateFixPrompt({ realmName, codeLocations, outputDir }) {
-    if (codeLocations.length === 0) return '';
 
     const sorted = sortBySeverity(codeLocations);
 

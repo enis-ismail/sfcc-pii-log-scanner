@@ -176,10 +176,13 @@ function buildSearchTerms(fingerprintGroups) {
             terms.push(group.serviceName);
         }
 
-        // NOTE: logIdentifier intentionally excluded — it is derived from the log
-        // filename (e.g. "Adyen" from service-Adyen-blade.log) and is too broad:
-        // it matches every file in the cartridge rather than just the files that
-        // actually produced the logged PII. Use serviceName and scriptPath only.
+        // Use log identifier from file name (e.g. "svs" from service-svs-blade...log)
+        // This is the SFCC service ID or Logger category — search for it directly.
+        // NOTE: logIdentifier is broad (matches entire cartridge), so locations matched
+        // only via this term are marked isScriptMatch=false and receive no sample context.
+        if (group.logIdentifier) {
+            terms.push(group.logIdentifier);
+        }
 
         for (const term of terms) {
             if (!searchTermMap.has(term)) {
